@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nova AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101522;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:20px;background:#192235;
+ display:flex;align-items:center;gap:12px;
+ border-bottom:1px solid #303b50;
+}
+.logo{
+ background:linear-gradient(135deg,#795cff,#20b9d5);
+ padding:12px;border-radius:13px;font-size:23px;
+}
+header h2{margin:0}
+header small{color:#aaa}
+main{max-width:750px;margin:auto;padding:20px}
+.welcome{text-align:center;padding:35px 5px}
+.welcome h1{font-size:30px}
+.welcome p{color:#aab4c7}
+.features{
+ display:grid;grid-template-columns:1fr 1fr;gap:12px;
+}
+.feature{
+ background:#1b263b;border:1px solid #35415a;
+ padding:17px;border-radius:15px;
+}
+.feature b{display:block;margin-bottom:7px}
+.feature span{color:#aab4c7;font-size:13px}
+#chat{margin-top:25px;min-height:100px}
+.msg{
+ padding:13px;margin:12px 0;border-radius:14px;
+ background:#263449;white-space:pre-wrap;
+ overflow-wrap:anywhere;
+}
+.user{background:#40377b;text-align:right}
+.composer{
+ position:sticky;bottom:0;background:#101522;
+ padding:12px 0;
+}
+textarea{
+ width:100%;height:65px;padding:14px;
+ background:#202c41;color:white;
+ border:1px solid #44516a;border-radius:14px;
+ font-size:16px;
+}
+.controls{display:flex;gap:8px;margin-top:8px}
+select,button,label{
+ padding:12px;border:0;border-radius:10px;
+ background:#293750;color:white;
+}
+button{background:#765cff;font-weight:bold}
+#status{color:#aab4c7;font-size:12px;margin-top:10px}
+@media(max-width:420px){
+ .features{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">✦</div>
+ <div>
+  <h2>Nova AI</h2>
+  <small>Dein persönlicher KI-Assistent</small>
+ </div>
+</header>
+
+<main>
+ <section class="welcome">
+  <h1>Hallo! Ich bin Nova AI ✨</h1>
+  <p>Was möchtest du heute machen?</p>
+ </section>
+
+ <section class="features">
+  <div class="feature">
+   <b>💬 KI-Chat</b>
+   <span>Stelle mir deine Fragen.</span>
+  </div>
+  <div class="feature">
+   <b>🎨 Bilder erstellen</b>
+   <span>Erstelle Bilder mit KI.</span>
+  </div>
+  <div class="feature">
+   <b>🖼️ Bilder bearbeiten</b>
+   <span>Verändere deine Fotos.</span>
+  </div>
+  <div class="feature">
+   <b>🌐 Internet</b>
+   <span>Suche aktuelle Informationen.</span>
+  </div>
+ </section>
+
+ <section id="chat">
+  <div class="msg">
+   Willkommen bei Nova AI! 😊
+   Die Verbindung zum KI-Server wird im nächsten Schritt eingerichtet.
+  </div>
+ </section>
+
+ <section class="composer">
+  <textarea id="prompt" placeholder="Schreibe Nova AI eine Nachricht..."></textarea>
+  <div class="controls">
+   <select id="mode">
+    <option value="chat">💬 Chat</option>
+    <option value="image">🎨 Bilder</option>
+    <option value="search">🌐 Suche</option>
+   </select>
+   <button onclick="sendMessage()">Senden ➤</button>
+  </div>
+  <div id="status"></div>
+ </section>
+</main>
+
+<script>
+function sendMessage(){
+ const input=document.getElementById("prompt");
+ const chat=document.getElementById("chat");
+ const status=document.getElementById("status");
+ const text=input.value.trim();
+
+ if(!text)return;
+
+ const msg=document.createElement("div");
+ msg.className="msg user";
+ msg.textContent=text;
+ chat.appendChild(msg);
+
+ input.value="";
+ status.textContent=
+ "Deine Nachricht ist vorbereitet. Die echte KI-Verbindung folgt im nächsten Schritt.";
+}
+</script>
+</body>
+</html>
